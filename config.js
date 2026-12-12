@@ -1,0 +1,9 @@
+// CONFIGURAÇÃO DO MSN NOVIX
+// A URL do projeto já está preenchida.
+// Cole abaixo sua chave PUBLICÁVEL (sb_publishable_...).
+// Nunca coloque aqui uma chave "secret" ou "service_role".
+
+window.NOVIX_CONFIG = {
+  supabaseUrl: "https://vtpgltyquhmuxsgdvtpz.supabase.co",
+  supabasePublishableKey: "COLE_SUA_CHAVE_PUBLICAVEL_AQUI"
+};

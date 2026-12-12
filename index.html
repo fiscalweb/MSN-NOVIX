@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MSN Novix</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand"><span class="logo">✦</span><div><b>MSN Novix</b><small>Seu mundo, suas conversas.</small></div></div>
+    <div class="top-right"><span id="connection" class="pill">Desconectado</span><button id="logout" class="ghost hidden">Sair</button></div>
+  </header>
+
+  <main>
+    <section id="setupWarning" class="notice hidden">
+      Antes de entrar, abra <b>config.js</b> e substitua <code>COLE_SUA_CHAVE_PUBLICAVEL_AQUI</code>
+      pela chave publicável do Supabase. Salve o arquivo e atualize esta página.
+    </section>
+
+    <section id="authView" class="auth card">
+      <div class="hero-avatar">☺</div>
+      <h1>Entre no MSN Novix</h1>
+      <p class="muted">Converse com seus amigos em um mensageiro com espírito clássico.</p>
+      <label>Seu nome de exibição <input id="displayName" maxlength="40" placeholder="Como quer aparecer?"></label>
+      <label>E-mail <input id="email" type="email" autocomplete="email" placeholder="voce@email.com"></label>
+      <label>Senha <input id="password" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres"></label>
+      <div class="auth-actions"><button id="signup" class="primary">Criar conta</button><button id="signin" class="secondary">Entrar</button></div>
+      <p id="authMessage" class="message" aria-live="polite"></p>
+      <small class="muted">No primeiro cadastro, confirme seu e-mail se o Supabase solicitar.</small>
+    </section>
+
+    <section id="appView" class="app hidden">
+      <aside class="sidebar card">
+        <div class="me">
+          <div id="myAvatar" class="avatar big">☺</div>
+          <div class="me-info"><b id="myName">Usuário</b><small id="myEmail"></small></div>
+        </div>
+        <label class="status-label">Meu status
+          <select id="myStatus">
+            <option value="online">🟢 Disponível</option>
+            <option value="busy">🔴 Ocupado</option>
+            <option value="away">🟡 Ausente</option>
+            <option value="invisible">⚪ Invisível</option>
+          </select>
+        </label>
+        <div class="section-title">ADICIONAR AMIGO</div>
+        <div class="add-row"><input id="friendName" placeholder="Nome exato do amigo"><button id="addFriend" title="Enviar convite">+</button></div>
+        <p id="friendMessage" class="message"></p>
+        <div class="section-title">SOLICITAÇÕES</div>
+        <div id="requests" class="people empty">Nenhuma solicitação.</div>
+        <div class="section-title">MEUS CONTATOS</div>
+        <div id="friends" class="people empty">Seus contatos aparecerão aqui.</div>
+      </aside>
+      <section class="chat card">
+        <div id="chatHeader" class="chat-header"><div class="empty-avatar">☺</div><div><b>Bem-vindo ao Novix!</b><small>Escolha um contato para começar.</small></div></div>
+        <div id="chatMessages" class="chat-messages"><div class="welcome"><div class="welcome-icon">✦</div><h2>Que bom ter você aqui!</h2><p>Adicione amigos para começar a conversar.</p></div></div>
+        <form id="sendForm" class="send-row">
+          <input id="messageInput" maxlength="2000" placeholder="Digite sua mensagem..." disabled>
+          <button class="primary" id="sendButton" disabled>Enviar</button>
+        </form>
+      </section>
+    </section>
+  </main>
+  <footer>MSN Novix · Uma nova geração de conversas</footer>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# MSN Novix — primeiros arquivos
+
+## 1. Configurar a conexão
+Abra `config.js` em um editor de texto e substitua:
+`COLE_SUA_CHAVE_PUBLICAVEL_AQUI`
+pela chave **Publishable** do seu projeto Supabase (`sb_publishable_...`).
+A URL do projeto já está preenchida.
+
+Não use uma chave `secret` ou `service_role` no site.
+
+## 2. Publicar no GitHub Pages
+Envie `index.html`, `style.css`, `app.js` e `config.js` para a raiz do repositório do site.
+Ative GitHub Pages nas configurações do repositório, se ainda não estiver ativado.
+
+## 3. Importante
+- O projeto Supabase precisa manter habilitados Auth por e-mail e as tabelas/políticas SQL instaladas.
+- O primeiro cadastro pode exigir confirmação por e-mail.
+- Para receber mensagens em tempo real, a tabela `messages` foi adicionada à publicação `supabase_realtime` pelo SQL inicial.
+- Esta é uma primeira versão funcional para testes. Ainda faltam recursos como busca por nome de usuário único, bloqueio/denúncia, recuperação de senha na interface, anexos e controles avançados de privacidade.
+- O status é salvo no perfil, mas presença online real (detectar conexão/desconexão) ainda não está implementada.
