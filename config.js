@@ -5,5 +5,5 @@
 
 window.NOVIX_CONFIG = {
   supabaseUrl: "https://vtpgltyquhmuxsgdvtpz.supabase.co",
-  supabasePublishableKey: "COLE_SUA_CHAVE_PUBLICAVEL_AQUI"
+  supabasePublishableKey: "sb_publishable_eNB2gFRNEgehB5R13hIeow_VA9rL9-U"
 };
